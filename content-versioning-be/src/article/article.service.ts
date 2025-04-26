@@ -8,8 +8,7 @@ import { Model, Types } from 'mongoose';
 @Injectable()
 export class ArticleService {
   constructor(@InjectModel(Article.name) private readonly articleModel: Model<ArticleDocument>,
-  @InjectModel(Version.name)
-  private versionModel: Model<VersionDocument>
+  @InjectModel(Version.name) private readonly versionModel: Model<VersionDocument>
 ) { }
   async create(article: ArticleDto) {
     const createArticle = new this.articleModel({...article, status: 'draft',
