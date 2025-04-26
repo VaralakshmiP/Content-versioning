@@ -11,6 +11,7 @@ export class AuthController {
 
   @Post('/register')
   async register(@Body() user: UserDto) {
+    console.log("user =====", user);
     return  await this.userService.create(user);
   }
 

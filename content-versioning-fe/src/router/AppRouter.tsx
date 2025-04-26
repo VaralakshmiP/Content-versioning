@@ -1,10 +1,11 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
-import {ReviewArticle} from '../components/Editor/ReviewArticle';
 import {AdminPanel} from '../components/AdminPanel';
-import { WriteArticle } from '../components/Freelancer/WriteArticle';
 import { Dashboard } from '../components/Dashboard/Dashboard';
-import { Login } from '../components/Login/Login';
+import Login from '../components/Login/Login';
+import WriteArticle from '../components/Freelancer/WriteArticle';
+import ReviewArticle from '../components/Editor/ReviewArticle';
+import Register from '../components/Register/Register';
 
 function AppRouter() {
   const { user } = useAuth();
@@ -13,6 +14,7 @@ function AppRouter() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={user ? <Dashboard /> : <Login />} />
+        <Route path="/register" element={<Register />} />
         {user?.role === 'freelancer' && (
           <>
             <Route path="/write-article" element={<WriteArticle />} />
