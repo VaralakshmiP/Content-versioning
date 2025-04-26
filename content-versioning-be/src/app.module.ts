@@ -4,9 +4,17 @@ import { AppService } from './app.service';
 import { ArticleModule } from './article/article.module';
 import { UserModule } from './user/user.module';
 import { AuthModule } from './auth/auth.module';
+import { MongooseModule } from '@nestjs/mongoose';
+import * as dotenv from 'dotenv';
+dotenv.config();
 
 @Module({
-  imports: [ArticleModule, UserModule, AuthModule],
+  imports: [
+    MongooseModule.forRoot(process.env.MONGO_URI as string),
+    UserModule,
+    ArticleModule,
+    AuthModule
+  ],
   controllers: [AppController],
   providers: [AppService],
 })

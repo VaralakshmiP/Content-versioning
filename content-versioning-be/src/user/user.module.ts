@@ -2,15 +2,14 @@ import { Module } from '@nestjs/common';
 import { UserService } from './user.service';
 import { UserController } from './user.controller';
 import { MongooseModule } from '@nestjs/mongoose';
-import * as dotenv from 'dotenv';
+import { User, UserSchema } from './entities/user.entity';
 
-dotenv.config();
 
 @Module({
   
+  
   imports: [
-    MongooseModule.forRoot(process.env.MONGO_URI as string),
-    UserModule
+    MongooseModule.forFeature([{name: User.name, schema: UserSchema}])
   ],
   controllers: [UserController],
   providers: [UserService],

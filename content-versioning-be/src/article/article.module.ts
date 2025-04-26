@@ -2,14 +2,13 @@ import { Module } from '@nestjs/common';
 import { ArticleService } from './article.service';
 import { ArticleController } from './article.controller';
 import { MongooseModule } from '@nestjs/mongoose';
-import * as dotenv from 'dotenv';
+import { Article, ArticleSchema, Version, VersionSchema } from './entities/article.entity';
 
-dotenv.config();
 @Module({
-
   imports: [
-    MongooseModule.forRoot(process.env.MONGO_URI as string),
-    ArticleModule
+    MongooseModule.forFeature([{name: Article.name, schema: ArticleSchema},
+      {name: Version.name, schema: VersionSchema}
+    ])
   ],
   controllers: [ArticleController],
   providers: [ArticleService],
